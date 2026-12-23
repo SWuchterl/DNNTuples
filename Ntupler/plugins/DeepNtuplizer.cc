@@ -51,6 +51,8 @@ private:
 
   
   bool addLowLevel_;
+  std::string dropBranches_;
+  bool compressMore_;
 
   edm::Service<TFileService> fs;
   TreeWriter *treeWriter = nullptr;
@@ -71,7 +73,9 @@ DeepNtuplizer::DeepNtuplizer(const edm::ParameterSet& iConfig):
     genJetNoNuMatchToken_(consumes<edm::Association<reco::GenJetCollection>>(iConfig.getParameter<edm::InputTag>("genJetsNoNuMatch"))),
     genJetNoNuSoftDropMatchToken_(consumes<edm::Association<reco::GenJetCollection>>(iConfig.getParameter<edm::InputTag>("genJetsNoNuSoftDropMatch"))),
     vtxToken_(consumes<reco::VertexCollection>(iConfig.getParameter<edm::InputTag>("vertices"))),
-    addLowLevel_(iConfig.getUntrackedParameter<bool>("addLowLevel", true))
+    addLowLevel_(iConfig.getUntrackedParameter<bool>("addLowLevel", true)),
+    dropBranches_(iConfig.getUntrackedParameter<std::string>("dropBranches", "")),
+    compressMore_(iConfig.getUntrackedParameter<bool>("compressMore", false))
 {
 
   // register modules
@@ -187,9 +191,10 @@ void DeepNtuplizer::beginJob() {
     throw edm::Exception( edm::errors::Configuration,
         "TFile Service is not registered in cfg file" );
   }
-  fs->file().SetCompressionAlgorithm(ROOT::kLZ4);
-  fs->file().SetCompressionLevel(4);
+  fs->file().SetCompressionAlgorithm(compressMore_ ? ROOT::kZLIB : ROOT::kLZ4);
+  fs->file().SetCompressionLevel(compressMore_ ? 6 : 4);
   treeWriter = new TreeWriter(fs->make<TTree>("tree" ,"tree"));
+  treeWriter->setDropBranches(dropBranches_);
 
   for(auto *m : modules_)
     m->initBranches(treeWriter);

@@ -15,6 +15,7 @@
 #include "DataFormats/PatCandidates/interface/Electron.h"
 #include "DataFormats/Common/interface/ValueMap.h"
 #include "DeepNTuples/NtupleCommons/interface/NtupleBase.h"
+#include "DeepNTuples/Ntupler/interface/CandTruth.h"
 
 namespace deepntuples {
 
@@ -47,6 +48,11 @@ private:
 
   edm::EDGetTokenT<edm::View<reco::Candidate>> ltToken_;
   edm::Handle<edm::View<reco::Candidate>> LTs;
+
+  // truth of the PF candidates and lost tracks
+  edm::EDGetTokenT<edm::View<reco::Candidate>> pfcandToken_;
+  edm::EDGetTokenT<pat::PackedGenParticleCollection> packedGenToken_;
+  std::map<reco::CandidatePtr, CandTruth> candTruth_;
 
   edm::ESHandle<TransientTrackBuilder> builder_;
 };

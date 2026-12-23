@@ -8,6 +8,7 @@
 #ifndef NTUPLECOMMONS_INTERFACE_TREEWRITER_H_
 #define NTUPLECOMMONS_INTERFACE_TREEWRITER_H_
 
+#include <regex>
 #include <string>
 #include <vector>
 #include <TString.h>
@@ -27,10 +28,12 @@ public :
   TString getTreeName() const { return fTreeName; }
   void    setTreeName(TString n) { fTreeName = n;  fTree->SetName(fTreeName.Data()); }
   void    fill() { fTree->Fill();  }
+  void    setDropBranches(const std::string& pattern) { fDrop = pattern; fHasDrop = !pattern.empty(); }
   TTree   *getTree() { return fTree; }
 
   template<class T>
   void    book(const char *name, T& var, const char *type)  {
+    if (dropped(name)) return;
     if(fRead){
       fTree->SetBranchAddress(name, &var);
     }else{
@@ -40,6 +43,7 @@ public :
 
   template<class T>
   void    book(const char *name, std::vector<T>& varv) {
+    if (dropped(name)) return;
     if(fRead){
       fTree->SetBranchAddress(name, &varv);
     }else{
@@ -48,9 +52,13 @@ public :
   }
 
 protected :
+  bool dropped(const char *name) const { return fHasDrop && std::regex_match(name, fDrop); }
+
   TString fTreeName;
   TTree   *fTree;
   bool    fRead;
+  std::regex fDrop;
+  bool    fHasDrop = false;
 
 }; // TreeWriter
 

@@ -42,6 +42,7 @@ options.register('isMDTagger', True, VarParsing.multiplicity.singleton, VarParsi
 options.register('keepAllEvents', False, VarParsing.multiplicity.singleton, VarParsing.varType.bool, "keep all events for QCD and ttbar when creating inference dataset (isTrainSample=False)")
 options.register('adhocFixMode', 0, VarParsing.multiplicity.singleton, VarParsing.varType.int, "ad-hoc fix mode")
 
+options.register('slim', False, VarParsing.multiplicity.singleton, VarParsing.varType.bool, "drop unused candidate branches and use stronger compression")
 
 options.parseArguments()
 
@@ -310,6 +311,9 @@ process.deepntuplizer.addLowLevel = options.addLowLevel
 process.deepntuplizer.isMDTagger = options.isMDTagger
 process.deepntuplizer.keepAllEvents = options.keepAllEvents
 process.deepntuplizer.adhocFixMode = options.adhocFixMode
+if options.slim:
+    process.deepntuplizer.compressMore = True
+    process.deepntuplizer.dropBranches = 'cpfcandlt_(btagPtRel|dr_uncorrsj1|dr_uncorrsj2|drminsvin|hcalFracCalib)|npfcand_(dr_uncorrsj1|dr_uncorrsj2|drminsvin|hcalFracCalib)'
 #==============================================================================================================================#
 process.p = cms.Path(process.deepntuplizer)
 process.p.associate(patTask)
