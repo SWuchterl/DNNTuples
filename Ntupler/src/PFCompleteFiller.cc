@@ -99,54 +99,54 @@ void PFCompleteFiller::book() {
 
   //Tracker per layer
   //Pixel barrel 
-  data.addMulti<float>("cpfcandlt_nhitpixelBarrelLayer1");
-  data.addMulti<float>("cpfcandlt_nhitpixelBarrelLayer2");
-  data.addMulti<float>("cpfcandlt_nhitpixelBarrelLayer3");
-  data.addMulti<float>("cpfcandlt_nhitpixelBarrelLayer4");
+  // data.addMulti<float>("cpfcandlt_nhitpixelBarrelLayer1");
+  // data.addMulti<float>("cpfcandlt_nhitpixelBarrelLayer2");
+  // data.addMulti<float>("cpfcandlt_nhitpixelBarrelLayer3");
+  // data.addMulti<float>("cpfcandlt_nhitpixelBarrelLayer4");
   //Pixel Endcap 
-  data.addMulti<float>("cpfcandlt_nhitpixelEndcapLayer1");
-  data.addMulti<float>("cpfcandlt_nhitpixelEndcapLayer2");
+  // data.addMulti<float>("cpfcandlt_nhitpixelEndcapLayer1");
+  // data.addMulti<float>("cpfcandlt_nhitpixelEndcapLayer2");
   //Strip TIB
-  data.addMulti<float>("cpfcandlt_nhitstripTIBLayer1");
-  data.addMulti<float>("cpfcandlt_nhitstripTIBLayer2");
-  data.addMulti<float>("cpfcandlt_nhitstripTIBLayer3");
-  data.addMulti<float>("cpfcandlt_nhitstripTIBLayer4");
+  // data.addMulti<float>("cpfcandlt_nhitstripTIBLayer1");
+  // data.addMulti<float>("cpfcandlt_nhitstripTIBLayer2");
+  // data.addMulti<float>("cpfcandlt_nhitstripTIBLayer3");
+  // data.addMulti<float>("cpfcandlt_nhitstripTIBLayer4");
   //Strip TID
-  data.addMulti<float>("cpfcandlt_nhitstripTIDLayer1");
-  data.addMulti<float>("cpfcandlt_nhitstripTIDLayer2");
-  data.addMulti<float>("cpfcandlt_nhitstripTIDLayer3");
+  // data.addMulti<float>("cpfcandlt_nhitstripTIDLayer1");
+  // data.addMulti<float>("cpfcandlt_nhitstripTIDLayer2");
+  // data.addMulti<float>("cpfcandlt_nhitstripTIDLayer3");
   //Strip TOB
-  data.addMulti<float>("cpfcandlt_nhitstripTOBLayer1");
-  data.addMulti<float>("cpfcandlt_nhitstripTOBLayer2");
-  data.addMulti<float>("cpfcandlt_nhitstripTOBLayer3");
-  data.addMulti<float>("cpfcandlt_nhitstripTOBLayer4");
-  data.addMulti<float>("cpfcandlt_nhitstripTOBLayer5");
-  data.addMulti<float>("cpfcandlt_nhitstripTOBLayer6");
+  // data.addMulti<float>("cpfcandlt_nhitstripTOBLayer1");
+  // data.addMulti<float>("cpfcandlt_nhitstripTOBLayer2");
+  // data.addMulti<float>("cpfcandlt_nhitstripTOBLayer3");
+  // data.addMulti<float>("cpfcandlt_nhitstripTOBLayer4");
+  // data.addMulti<float>("cpfcandlt_nhitstripTOBLayer5");
+  // data.addMulti<float>("cpfcandlt_nhitstripTOBLayer6");
   //Strip TEC
-  data.addMulti<float>("cpfcandlt_nhitstripTECLayer1");
-  data.addMulti<float>("cpfcandlt_nhitstripTECLayer2");
-  data.addMulti<float>("cpfcandlt_nhitstripTECLayer3");
-  data.addMulti<float>("cpfcandlt_nhitstripTECLayer4");
-  data.addMulti<float>("cpfcandlt_nhitstripTECLayer5");
-  data.addMulti<float>("cpfcandlt_nhitstripTECLayer6");
-  data.addMulti<float>("cpfcandlt_nhitstripTECLayer7");
-  data.addMulti<float>("cpfcandlt_nhitstripTECLayer8");
-  data.addMulti<float>("cpfcandlt_nhitstripTECLayer9");
+  // data.addMulti<float>("cpfcandlt_nhitstripTECLayer1");
+  // data.addMulti<float>("cpfcandlt_nhitstripTECLayer2");
+  // data.addMulti<float>("cpfcandlt_nhitstripTECLayer3");
+  // data.addMulti<float>("cpfcandlt_nhitstripTECLayer4");
+  // data.addMulti<float>("cpfcandlt_nhitstripTECLayer5");
+  // data.addMulti<float>("cpfcandlt_nhitstripTECLayer6");
+  // data.addMulti<float>("cpfcandlt_nhitstripTECLayer7");
+  // data.addMulti<float>("cpfcandlt_nhitstripTECLayer8");
+  // data.addMulti<float>("cpfcandlt_nhitstripTECLayer9");
   //Tracker all layers together
   // //Valid hits
   // data.addMulti<float>("cpfcandlt_numberOfValidHits"); 
   // data.addMulti<float>("cpfcandlt_numberOfValidTrackerHits"); 
-  // data.addMulti<float>("cpfcandlt_numberOfValidPixelHits"); 
+  data.addMulti<float>("cpfcandlt_numberOfValidPixelHits"); 
   // data.addMulti<float>("cpfcandlt_numberOfValidPixelBarrelHits"); 
   // data.addMulti<float>("cpfcandlt_numberOfValidPixelEndcapHits"); 
-  // data.addMulti<float>("cpfcandlt_numberOfValidStripHits"); 
+  data.addMulti<float>("cpfcandlt_numberOfValidStripHits"); 
   // data.addMulti<float>("cpfcandlt_numberOfValidStripTIBHits"); 
   // data.addMulti<float>("cpfcandlt_numberOfValidStripTIDHits"); 
   // data.addMulti<float>("cpfcandlt_numberOfValidStripTOBHits"); 
   // data.addMulti<float>("cpfcandlt_numberOfValidStripTECHits"); 
   //LayersWithMeasurement
   // data.addMulti<float>("cpfcandlt_trackerLayersWithMeasurementOld"); 
-  // data.addMulti<float>("cpfcandlt_trackerLayersWithMeasurement"); 
+  data.addMulti<float>("cpfcandlt_trackerLayersWithMeasurement"); 
   // data.addMulti<float>("cpfcandlt_pixelLayersWithMeasurementOld"); 
   // data.addMulti<float>("cpfcandlt_pixelLayersWithMeasurement"); 
   // data.addMulti<float>("cpfcandlt_stripLayersWithMeasurement"); 
@@ -265,8 +265,13 @@ bool PFCompleteFiller::fill(const pat::Jet& jet, size_t jetidx, const JetHelper&
     // use uncorrected pT to order the two subjets
     {
       const auto& subjets = jet_helper.getUncorrSubJets();
-      data.fillMulti<float>("cpfcandlt_dr_uncorrsj1", subjets.size()>0 ? reco::deltaR(*packed_cand, *subjets.at(0)) : -1);
-      data.fillMulti<float>("cpfcandlt_dr_uncorrsj2", subjets.size()>1 ? reco::deltaR(*packed_cand, *subjets.at(1)) : -1);
+      if (subjets.size() > 1){
+        data.fillMulti<float>("cpfcandlt_dr_uncorrsj1", subjets.size()>0 ? reco::deltaR(*packed_cand, *subjets.at(0)) : -1);
+        data.fillMulti<float>("cpfcandlt_dr_uncorrsj2", subjets.size()>1 ? reco::deltaR(*packed_cand, *subjets.at(1)) : -1);
+      } else {
+        data.fillMulti<float>("cpfcandlt_dr_uncorrsj1", -1);
+        data.fillMulti<float>("cpfcandlt_dr_uncorrsj2", -1);
+        }
     }
 
     data.fillMulti<float>("cpfcandlt_charge", packed_cand->charge());
@@ -308,20 +313,35 @@ bool PFCompleteFiller::fill(const pat::Jet& jet, size_t jetidx, const JetHelper&
 
     // build track info map
     TrackInfoBuilder trkinfo;
-    trkinfo.buildTrackInfo(builder_, *packed_cand, jet, vertices->at(0));
+    if (vertices->size() > 0) {
+      trkinfo.buildTrackInfo(builder_, *packed_cand, jet, vertices->at(0));
 
-    // data.fillMulti<float>("cpfcandlt_btagMomentum", catchInfs(trkinfo.getTrackMomentum()));
-    // data.fillMulti<float>("cpfcandlt_btagEta", catchInfs(trkinfo.getTrackEta()));
-    data.fillMulti<float>("cpfcandlt_btagEtaRel", catchInfs(trkinfo.getTrackEtaRel()));
-    data.fillMulti<float>("cpfcandlt_btagPtRel", catchInfs(trkinfo.getTrackPtRel()));
-    // data.fillMulti<float>("cpfcandlt_btagPPar", catchInfs(trkinfo.getTrackPPar()));
-    // data.fillMulti<float>("cpfcandlt_btagDeltaR", catchInfs(trkinfo.getTrackDeltaR()));
-    data.fillMulti<float>("cpfcandlt_btagPtRatio", catchInfs(trkinfo.getTrackPtRatio()));
-    data.fillMulti<float>("cpfcandlt_btagPParRatio", catchInfs(trkinfo.getTrackPParRatio()));
-    data.fillMulti<float>("cpfcandlt_btagSip3dVal", catchInfs(trkinfo.getTrackSip3dVal()));
-    data.fillMulti<float>("cpfcandlt_btagSip3dSig", catchInfs(trkinfo.getTrackSip3dSig()));
-    data.fillMulti<float>("cpfcandlt_btagJetDistVal", catchInfs(trkinfo.getTrackJetDistVal()));
-//    data.fillMulti<float>("cpfcandlt_btagJetDistSig", catchInfs(trkinfo.getTrackJetDistSig()));
+      // data.fillMulti<float>("cpfcandlt_btagMomentum", catchInfs(trkinfo.getTrackMomentum()));
+      // data.fillMulti<float>("cpfcandlt_btagEta", catchInfs(trkinfo.getTrackEta()));
+      data.fillMulti<float>("cpfcandlt_btagEtaRel", catchInfs(trkinfo.getTrackEtaRel()));
+      data.fillMulti<float>("cpfcandlt_btagPtRel", catchInfs(trkinfo.getTrackPtRel()));
+      // data.fillMulti<float>("cpfcandlt_btagPPar", catchInfs(trkinfo.getTrackPPar()));
+      // data.fillMulti<float>("cpfcandlt_btagDeltaR", catchInfs(trkinfo.getTrackDeltaR()));
+      data.fillMulti<float>("cpfcandlt_btagPtRatio", catchInfs(trkinfo.getTrackPtRatio()));
+      data.fillMulti<float>("cpfcandlt_btagPParRatio", catchInfs(trkinfo.getTrackPParRatio()));
+      data.fillMulti<float>("cpfcandlt_btagSip3dVal", catchInfs(trkinfo.getTrackSip3dVal()));
+      data.fillMulti<float>("cpfcandlt_btagSip3dSig", catchInfs(trkinfo.getTrackSip3dSig()));
+      data.fillMulti<float>("cpfcandlt_btagJetDistVal", catchInfs(trkinfo.getTrackJetDistVal()));
+  //    data.fillMulti<float>("cpfcandlt_btagJetDistSig", catchInfs(trkinfo.getTrackJetDistSig()));
+    }else{
+      // data.fillMulti<float>("cpfcandlt_btagMomentum", -99);
+      // data.fillMulti<float>("cpfcandlt_btagEta", -99);
+      data.fillMulti<float>("cpfcandlt_btagEtaRel", -99);
+      data.fillMulti<float>("cpfcandlt_btagPtRel", -99);
+      // data.fillMulti<float>("cpfcandlt_btagPPar", -99);
+      // data.fillMulti<float>("cpfcandlt_btagDeltaR", -99);
+      data.fillMulti<float>("cpfcandlt_btagPtRatio", -99);
+      data.fillMulti<float>("cpfcandlt_btagPParRatio", -99);
+      data.fillMulti<float>("cpfcandlt_btagSip3dVal", -99);
+      data.fillMulti<float>("cpfcandlt_btagSip3dSig", -99);
+      data.fillMulti<float>("cpfcandlt_btagJetDistVal", -99);
+  //    data.fillMulti<float>("cpfcandlt_btagJetDistSig", -
+    }
 
     // pixel hit patterns
     const auto *trk = packed_cand->bestTrack();
@@ -434,54 +454,54 @@ bool PFCompleteFiller::fill(const pat::Jet& jet, size_t jetidx, const JetHelper&
         //std::cout << std::endl;
       }
       //Pixel Barrel 
-      data.fillMulti<float>("cpfcandlt_nhitpixelBarrelLayer1", (trk->hitPattern().numberOfValidPixelBarrelHits()) ? catchInfs(cpfcandlt_nhitpixelBarrelLayer1, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitpixelBarrelLayer2", (trk->hitPattern().numberOfValidPixelBarrelHits()) ? catchInfs(cpfcandlt_nhitpixelBarrelLayer2, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitpixelBarrelLayer3", (trk->hitPattern().numberOfValidPixelBarrelHits()) ? catchInfs(cpfcandlt_nhitpixelBarrelLayer3, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitpixelBarrelLayer4", (trk->hitPattern().numberOfValidPixelBarrelHits()) ? catchInfs(cpfcandlt_nhitpixelBarrelLayer4, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitpixelBarrelLayer1", (trk->hitPattern().numberOfValidPixelBarrelHits()) ? catchInfs(cpfcandlt_nhitpixelBarrelLayer1, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitpixelBarrelLayer2", (trk->hitPattern().numberOfValidPixelBarrelHits()) ? catchInfs(cpfcandlt_nhitpixelBarrelLayer2, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitpixelBarrelLayer3", (trk->hitPattern().numberOfValidPixelBarrelHits()) ? catchInfs(cpfcandlt_nhitpixelBarrelLayer3, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitpixelBarrelLayer4", (trk->hitPattern().numberOfValidPixelBarrelHits()) ? catchInfs(cpfcandlt_nhitpixelBarrelLayer4, 0) : 0);
       //Pixel Endcap 
-      data.fillMulti<float>("cpfcandlt_nhitpixelEndcapLayer1", (trk->hitPattern().numberOfValidPixelEndcapHits()) ? catchInfs(cpfcandlt_nhitpixelEndcapLayer1, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitpixelEndcapLayer2", (trk->hitPattern().numberOfValidPixelEndcapHits()) ? catchInfs(cpfcandlt_nhitpixelEndcapLayer2, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitpixelEndcapLayer1", (trk->hitPattern().numberOfValidPixelEndcapHits()) ? catchInfs(cpfcandlt_nhitpixelEndcapLayer1, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitpixelEndcapLayer2", (trk->hitPattern().numberOfValidPixelEndcapHits()) ? catchInfs(cpfcandlt_nhitpixelEndcapLayer2, 0) : 0);
       //Strip TIB
-      data.fillMulti<float>("cpfcandlt_nhitstripTIBLayer1", (trk->hitPattern().numberOfValidStripTIBHits()) ? catchInfs(cpfcandlt_nhitstripTIBLayer1, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTIBLayer2", (trk->hitPattern().numberOfValidStripTIBHits()) ? catchInfs(cpfcandlt_nhitstripTIBLayer2, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTIBLayer3", (trk->hitPattern().numberOfValidStripTIBHits()) ? catchInfs(cpfcandlt_nhitstripTIBLayer3, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTIBLayer4", (trk->hitPattern().numberOfValidStripTIBHits()) ? catchInfs(cpfcandlt_nhitstripTIBLayer4, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTIBLayer1", (trk->hitPattern().numberOfValidStripTIBHits()) ? catchInfs(cpfcandlt_nhitstripTIBLayer1, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTIBLayer2", (trk->hitPattern().numberOfValidStripTIBHits()) ? catchInfs(cpfcandlt_nhitstripTIBLayer2, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTIBLayer3", (trk->hitPattern().numberOfValidStripTIBHits()) ? catchInfs(cpfcandlt_nhitstripTIBLayer3, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTIBLayer4", (trk->hitPattern().numberOfValidStripTIBHits()) ? catchInfs(cpfcandlt_nhitstripTIBLayer4, 0) : 0);
       //Strip TID
-      data.fillMulti<float>("cpfcandlt_nhitstripTIDLayer1", (trk->hitPattern().numberOfValidStripTIDHits()) ? catchInfs(cpfcandlt_nhitstripTIDLayer1, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTIDLayer2", (trk->hitPattern().numberOfValidStripTIDHits()) ? catchInfs(cpfcandlt_nhitstripTIDLayer2, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTIDLayer3", (trk->hitPattern().numberOfValidStripTIDHits()) ? catchInfs(cpfcandlt_nhitstripTIDLayer3, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTIDLayer1", (trk->hitPattern().numberOfValidStripTIDHits()) ? catchInfs(cpfcandlt_nhitstripTIDLayer1, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTIDLayer2", (trk->hitPattern().numberOfValidStripTIDHits()) ? catchInfs(cpfcandlt_nhitstripTIDLayer2, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTIDLayer3", (trk->hitPattern().numberOfValidStripTIDHits()) ? catchInfs(cpfcandlt_nhitstripTIDLayer3, 0) : 0);
       //Strip TOB
-      data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer1", (trk->hitPattern().numberOfValidStripTOBHits()) ? catchInfs(cpfcandlt_nhitstripTOBLayer1, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer2", (trk->hitPattern().numberOfValidStripTOBHits()) ? catchInfs(cpfcandlt_nhitstripTOBLayer2, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer3", (trk->hitPattern().numberOfValidStripTOBHits()) ? catchInfs(cpfcandlt_nhitstripTOBLayer3, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer4", (trk->hitPattern().numberOfValidStripTOBHits()) ? catchInfs(cpfcandlt_nhitstripTOBLayer4, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer5", (trk->hitPattern().numberOfValidStripTOBHits()) ? catchInfs(cpfcandlt_nhitstripTOBLayer5, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer6", (trk->hitPattern().numberOfValidStripTOBHits()) ? catchInfs(cpfcandlt_nhitstripTOBLayer6, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer1", (trk->hitPattern().numberOfValidStripTOBHits()) ? catchInfs(cpfcandlt_nhitstripTOBLayer1, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer2", (trk->hitPattern().numberOfValidStripTOBHits()) ? catchInfs(cpfcandlt_nhitstripTOBLayer2, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer3", (trk->hitPattern().numberOfValidStripTOBHits()) ? catchInfs(cpfcandlt_nhitstripTOBLayer3, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer4", (trk->hitPattern().numberOfValidStripTOBHits()) ? catchInfs(cpfcandlt_nhitstripTOBLayer4, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer5", (trk->hitPattern().numberOfValidStripTOBHits()) ? catchInfs(cpfcandlt_nhitstripTOBLayer5, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer6", (trk->hitPattern().numberOfValidStripTOBHits()) ? catchInfs(cpfcandlt_nhitstripTOBLayer6, 0) : 0);
       //Strip TEC
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer1", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer1, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer2", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer2, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer3", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer3, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer4", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer4, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer5", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer5, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer6", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer6, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer7", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer7, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer8", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer8, 0) : 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer9", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer9, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer1", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer1, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer2", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer2, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer3", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer3, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer4", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer4, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer5", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer5, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer6", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer6, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer7", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer7, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer8", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer8, 0) : 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer9", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(cpfcandlt_nhitstripTECLayer9, 0) : 0);
       //Tracker all layers together   
       // //Valid hits
       // data.fillMulti<float>("cpfcandlt_numberOfValidHits", (trk->hitPattern().numberOfValidHits()) ? catchInfs(trk->hitPattern().numberOfValidHits(), 0) : 0);
       // data.fillMulti<float>("cpfcandlt_numberOfValidTrackerHits", (trk->hitPattern().numberOfValidTrackerHits()) ? catchInfs(trk->hitPattern().numberOfValidTrackerHits(), 0) : 0);
-      // data.fillMulti<float>("cpfcandlt_numberOfValidPixelHits", (trk->hitPattern().numberOfValidPixelHits()) ? catchInfs(trk->hitPattern().numberOfValidPixelHits(), 0) : 0);
+      data.fillMulti<float>("cpfcandlt_numberOfValidPixelHits", (trk->hitPattern().numberOfValidPixelHits()) ? catchInfs(trk->hitPattern().numberOfValidPixelHits(), 0) : 0);
       // data.fillMulti<float>("cpfcandlt_numberOfValidPixelBarrelHits", (trk->hitPattern().numberOfValidPixelBarrelHits()) ? catchInfs(trk->hitPattern().numberOfValidPixelBarrelHits(), 0) : 0);
       // data.fillMulti<float>("cpfcandlt_numberOfValidPixelEndcapHits", (trk->hitPattern().numberOfValidPixelEndcapHits()) ? catchInfs(trk->hitPattern().numberOfValidPixelEndcapHits(), 0) : 0);
-      // data.fillMulti<float>("cpfcandlt_numberOfValidStripHits", (trk->hitPattern().numberOfValidStripHits()) ? catchInfs(trk->hitPattern().numberOfValidStripHits(), 0) : 0);
+      data.fillMulti<float>("cpfcandlt_numberOfValidStripHits", (trk->hitPattern().numberOfValidStripHits()) ? catchInfs(trk->hitPattern().numberOfValidStripHits(), 0) : 0);
       // data.fillMulti<float>("cpfcandlt_numberOfValidStripTIBHits", (trk->hitPattern().numberOfValidStripTIBHits()) ? catchInfs(trk->hitPattern().numberOfValidStripTIBHits(), 0) : 0);
       // data.fillMulti<float>("cpfcandlt_numberOfValidStripTIDHits", (trk->hitPattern().numberOfValidStripTIDHits()) ? catchInfs(trk->hitPattern().numberOfValidStripTIDHits(), 0) : 0);
       // data.fillMulti<float>("cpfcandlt_numberOfValidStripTOBHits", (trk->hitPattern().numberOfValidStripTOBHits()) ? catchInfs(trk->hitPattern().numberOfValidStripTOBHits(), 0) : 0);
       // data.fillMulti<float>("cpfcandlt_numberOfValidStripTECHits", (trk->hitPattern().numberOfValidStripTECHits()) ? catchInfs(trk->hitPattern().numberOfValidStripTECHits(), 0) : 0);
       //LayersWithMeasurement
       // data.fillMulti<float>("cpfcandlt_trackerLayersWithMeasurementOld", (trk->hitPattern().trackerLayersWithMeasurementOld()) ? catchInfs(trk->hitPattern().trackerLayersWithMeasurementOld(), 0) : 0);
-      // data.fillMulti<float>("cpfcandlt_trackerLayersWithMeasurement", (trk->hitPattern().trackerLayersWithMeasurement()) ? catchInfs(trk->hitPattern().trackerLayersWithMeasurement(), 0) : 0);
+      data.fillMulti<float>("cpfcandlt_trackerLayersWithMeasurement", (trk->hitPattern().trackerLayersWithMeasurement()) ? catchInfs(trk->hitPattern().trackerLayersWithMeasurement(), 0) : 0);
       // data.fillMulti<float>("cpfcandlt_pixelLayersWithMeasurementOld", (trk->hitPattern().pixelLayersWithMeasurementOld()) ? catchInfs(trk->hitPattern().pixelLayersWithMeasurementOld(), 0) : 0);
       // data.fillMulti<float>("cpfcandlt_pixelLayersWithMeasurement", (trk->hitPattern().pixelLayersWithMeasurement()) ? catchInfs(trk->hitPattern().pixelLayersWithMeasurement(), 0) : 0);
       // data.fillMulti<float>("cpfcandlt_stripLayersWithMeasurement", (trk->hitPattern().stripLayersWithMeasurement()) ? catchInfs(trk->hitPattern().stripLayersWithMeasurement(), 0) : 0);
@@ -504,54 +524,54 @@ bool PFCompleteFiller::fill(const pat::Jet& jet, size_t jetidx, const JetHelper&
     }else{
       //Tracker per layer
       //Pixel barrel 
-      data.fillMulti<float>("cpfcandlt_nhitpixelBarrelLayer1", 0);
-      data.fillMulti<float>("cpfcandlt_nhitpixelBarrelLayer2", 0);
-      data.fillMulti<float>("cpfcandlt_nhitpixelBarrelLayer3", 0);
-      data.fillMulti<float>("cpfcandlt_nhitpixelBarrelLayer4", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitpixelBarrelLayer1", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitpixelBarrelLayer2", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitpixelBarrelLayer3", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitpixelBarrelLayer4", 0);
       //Pixel Endcap 
-      data.fillMulti<float>("cpfcandlt_nhitpixelEndcapLayer1", 0);
-      data.fillMulti<float>("cpfcandlt_nhitpixelEndcapLayer2", 0);
-      //Strip TIB
-      data.fillMulti<float>("cpfcandlt_nhitstripTIBLayer1", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTIBLayer2", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTIBLayer3", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTIBLayer4", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitpixelEndcapLayer1", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitpixelEndcapLayer2", 0);
+      // //Strip TIB
+      // data.fillMulti<float>("cpfcandlt_nhitstripTIBLayer1", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTIBLayer2", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTIBLayer3", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTIBLayer4", 0);
       //Strip TID
-      data.fillMulti<float>("cpfcandlt_nhitstripTIDLayer1", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTIDLayer2", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTIDLayer3", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTIDLayer1", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTIDLayer2", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTIDLayer3", 0);
       //Strip TOB
-      data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer1", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer2", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer3", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer4", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer5", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer6", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer1", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer2", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer3", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer4", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer5", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTOBLayer6", 0);
       //Strip TEC
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer1", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer2", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer3", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer4", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer5", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer6", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer7", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer8", 0);
-      data.fillMulti<float>("cpfcandlt_nhitstripTECLayer9", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer1", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer2", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer3", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer4", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer5", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer6", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer7", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer8", 0);
+      // data.fillMulti<float>("cpfcandlt_nhitstripTECLayer9", 0);
       //Tracker all layers together
       // //Valid hits
       // data.fillMulti<float>("cpfcandlt_numberOfValidHits", 0); 
       // data.fillMulti<float>("cpfcandlt_numberOfValidTrackerHits", 0); 
-      // data.fillMulti<float>("cpfcandlt_numberOfValidPixelHits", 0); 
+      data.fillMulti<float>("cpfcandlt_numberOfValidPixelHits", 0); 
       // data.fillMulti<float>("cpfcandlt_numberOfValidPixelBarrelHits", 0); 
       // data.fillMulti<float>("cpfcandlt_numberOfValidPixelEndcapHits", 0); 
-      // data.fillMulti<float>("cpfcandlt_numberOfValidStripHits", 0); 
+      data.fillMulti<float>("cpfcandlt_numberOfValidStripHits", 0); 
       // data.fillMulti<float>("cpfcandlt_numberOfValidStripTIBHits", 0); 
       // data.fillMulti<float>("cpfcandlt_numberOfValidStripTIDHits", 0); 
       // data.fillMulti<float>("cpfcandlt_numberOfValidStripTOBHits", 0); 
       // data.fillMulti<float>("cpfcandlt_numberOfValidStripTECHits", 0); 
       //LayersWithMeasurement
       // data.fillMulti<float>("cpfcandlt_trackerLayersWithMeasurementOld", 0); 
-      // data.fillMulti<float>("cpfcandlt_trackerLayersWithMeasurement", 0); 
+      data.fillMulti<float>("cpfcandlt_trackerLayersWithMeasurement", 0); 
       // data.fillMulti<float>("cpfcandlt_pixelLayersWithMeasurementOld", 0); 
       // data.fillMulti<float>("cpfcandlt_pixelLayersWithMeasurement", 0); 
       // data.fillMulti<float>("cpfcandlt_stripLayersWithMeasurement", 0); 
@@ -608,8 +628,13 @@ bool PFCompleteFiller::fill(const pat::Jet& jet, size_t jetidx, const JetHelper&
     // use uncorrected pT to order the two subjets
     {
       const auto& subjets = jet_helper.getUncorrSubJets();
-      data.fillMulti<float>("npfcand_dr_uncorrsj1", subjets.size()>0 ? reco::deltaR(*packed_cand, *subjets.at(0)) : -1);
-      data.fillMulti<float>("npfcand_dr_uncorrsj2", subjets.size()>1 ? reco::deltaR(*packed_cand, *subjets.at(1)) : -1);
+      if (subjets.size() > 1) {
+        data.fillMulti<float>("npfcand_dr_uncorrsj1", subjets.size()>0 ? reco::deltaR(*packed_cand, *subjets.at(0)) : -1);
+        data.fillMulti<float>("npfcand_dr_uncorrsj2", subjets.size()>1 ? reco::deltaR(*packed_cand, *subjets.at(1)) : -1);
+      } else {
+        data.fillMulti<float>("npfcand_dr_uncorrsj1", -1);
+        data.fillMulti<float>("npfcand_dr_uncorrsj2", -1);
+      }
     }
 
     data.fillMulti<float>("npfcand_isGamma", std::abs(packed_cand->pdgId())==22);

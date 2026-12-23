@@ -72,6 +72,7 @@ bool SVFiller::fill(const pat::Jet& jet, size_t jetidx, const JetHelper& jet_hel
   }
 
   // sort by dxy significance
+  if (vertices->size() == 0) return false;
   const auto &pv = vertices->at(0);
   std::sort(jetSVs.begin(), jetSVs.end(), [&](const reco::VertexCompositePtrCandidate *sv1, const reco::VertexCompositePtrCandidate *sv2){
     return vertexDxy(*sv1, pv).significance() > vertexDxy(*sv2, pv).significance();

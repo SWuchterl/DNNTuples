@@ -47,7 +47,9 @@ private:
   edm::EDGetTokenT<edm::Association<reco::GenJetCollection>> genJetWithNuSoftDropMatchToken_;
   edm::EDGetTokenT<edm::Association<reco::GenJetCollection>> genJetNoNuMatchToken_;
   edm::EDGetTokenT<edm::Association<reco::GenJetCollection>> genJetNoNuSoftDropMatchToken_;
+  edm::EDGetTokenT<reco::VertexCollection> vtxToken_;
 
+  
   bool addLowLevel_;
 
   edm::Service<TFileService> fs;
@@ -68,6 +70,7 @@ DeepNtuplizer::DeepNtuplizer(const edm::ParameterSet& iConfig):
     genJetWithNuSoftDropMatchToken_(consumes<edm::Association<reco::GenJetCollection>>(iConfig.getParameter<edm::InputTag>("genJetsWithNuSoftDropMatch"))),
     genJetNoNuMatchToken_(consumes<edm::Association<reco::GenJetCollection>>(iConfig.getParameter<edm::InputTag>("genJetsNoNuMatch"))),
     genJetNoNuSoftDropMatchToken_(consumes<edm::Association<reco::GenJetCollection>>(iConfig.getParameter<edm::InputTag>("genJetsNoNuSoftDropMatch"))),
+    vtxToken_(consumes<reco::VertexCollection>(iConfig.getParameter<edm::InputTag>("vertices"))),
     addLowLevel_(iConfig.getUntrackedParameter<bool>("addLowLevel", true))
 {
 
@@ -102,12 +105,29 @@ DeepNtuplizer::~DeepNtuplizer()
 // ------------ method called for each event  ------------
 void DeepNtuplizer::analyze(const edm::Event& iEvent, const edm::EventSetup& iSetup) {
 
+  edm::Handle<reco::VertexCollection> vertices;
+  iEvent.getByToken(vtxToken_, vertices);
+  if (vertices->size() == 0)
+    return;
+
+  edm::Handle<edm::View<pat::Jet>> jets;
+  iEvent.getByToken(jetToken_, jets);
+
+  if (!jets.isValid()) {
+    edm::LogWarning("DeepNtuplizer") << "No jets found in event";
+    return;
+  }
+  if (jets->size() == 0) {
+    // edm::LogWarning("DeepNtuplizer") << "No jets in event";
+    return;
+  }
+
   for(auto *m : modules_){
     m->readEvent(iEvent, iSetup);
   }
 
-  edm::Handle<edm::View<pat::Jet>> jets;
-  iEvent.getByToken(jetToken_, jets);
+  
+
 
   edm::Handle<edm::View<reco::Candidate>> candHandle;
   iEvent.getByToken(candToken_, candHandle);
@@ -124,23 +144,35 @@ void DeepNtuplizer::analyze(const edm::Event& iEvent, const edm::EventSetup& iSe
   edm::Handle<edm::Association<reco::GenJetCollection>> genJetNoNuSoftDropMatchHandle;
   iEvent.getByToken(genJetNoNuSoftDropMatchToken_, genJetNoNuSoftDropMatchHandle);
 
+
+  // std::cout << "Processing event " << iEvent.id() << " with " << jets->size() << " jets and " << vertices->size() << " vertices" << std::endl;
+
+
   for (unsigned idx=0; idx<jets->size(); ++idx){
     bool write_ = true;
 
     const auto& jet = jets->at(idx); // need to keep the JEC for puppi sdmass corr
+    // std::cout << "Processing jet " << idx << " with pT " << jet.pt() << " and eta " << jet.eta() << std::endl;
     JetHelper jet_helper(&jet, candHandle);
+    // std::cout << "  got " << jet_helper.getJetConstituents().size() << " constituents" << std::endl;
     jet_helper.setGenjetWithNu((*genJetWithNuMatchHandle)[jets->refAt(idx)]);
+    // std::cout << "  debug set matched to genjet with nu pT " << std::endl;
     jet_helper.setGenjetWithNuSoftDrop((*genJetWithNuSoftDropMatchHandle)[jets->refAt(idx)]);
+    // std::cout << "  debug set matched to genjet with nu softdrop pT " << std::endl;
     jet_helper.setGenjetNoNu((*genJetNoNuMatchHandle)[jets->refAt(idx)]);
+    // std::cout << "  debug set matched to genjet no nu pT " << std::endl;
     jet_helper.setGenjetNoNuSoftDrop((*genJetNoNuSoftDropMatchHandle)[jets->refAt(idx)]);
+    // std::cout << "  debug set matched to genjet no nu softdrop pT " << std::endl;
 
     for (auto *m : modules_){
+      // std::cout << "  filling module " << typeid(*m).name() << std::endl;
       if (!m->fillBranches(jet.correctedJet("Uncorrected"), idx, jet_helper)){
+        // std::cout << "  skipping event due to module " << typeid(*m).name() << std::endl;
         write_ = false;
         break;
       }
     }
-
+    // std::cout << "  done filling modules" << std::endl;
     if (write_) {
       treeWriter->fill();
     }

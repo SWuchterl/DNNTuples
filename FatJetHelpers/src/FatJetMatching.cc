@@ -564,7 +564,30 @@ void FatJetMatching::higgs_label(const pat::Jet* jet, const reco::GenParticle *p
 
   enum HDecay {h_2p, h_tautau, h_qtau, h_WW, h_ZZ, h_WHorZH, h_null};
   HDecay hdecay = h_null;
+
+  if (debug_){
+    using namespace std;
+    cout << "Higgs pdgId: " << higgs->pdgId() << endl;
+  }
   auto hdaus = getDaughters(higgs);
+
+  if (debug_){
+    using namespace std;
+    cout << "Higgs number of daughters: " << higgs->numberOfDaughters() << endl;
+    cout << hdaus.size() << " non-neutrino daughters found." << endl;
+    for (unsigned i=0; i<hdaus.size(); ++i){
+      cout << "Higgs dau " << i << " pdgId: " << hdaus.at(i)->pdgId() << endl;
+    }
+  }
+
+  // need to fix the case of 2 neutrino daughters only
+  if (higgs->numberOfDaughters() == 0 || hdaus.size() == 0) {
+    // e.g., h->nunu
+    // write invalid label
+    getResult().label = "Invalid";
+    return;
+  }
+
   if (higgs->numberOfDaughters() >= 3) {
     // e.g., h->Vqq or h->qqqq
     throw std::runtime_error("[FatJetMatching::higgs_label] H decays to 3/4 objects: not implemented");
@@ -585,9 +608,17 @@ void FatJetMatching::higgs_label(const pat::Jet* jet, const reco::GenParticle *p
     }else {
       hdecay = h_2p;
     }
+    if (debug_){
+      using namespace std;
+      cout << "H decay pdgIds: " << pdgid1 << ", " << pdgid2 << endl;
+    }
   }
 
   if (hdecay == h_WW || hdecay == h_ZZ || hdecay == h_WHorZH){
+    if (debug_){
+      using namespace std;
+      cout << "Higgs decays to VVs." << endl;
+    }
     // h->WW or h->ZZ
     enum VMode {v_had, v_lep, v_aa, v_null};
     VMode hVV_modes[2] = {v_null, v_null};
@@ -612,10 +643,18 @@ void FatJetMatching::higgs_label(const pat::Jet* jet, const reco::GenParticle *p
       }
     }
     if (hVV_modes[0] == v_lep && hVV_modes[1] == v_lep) {
+      if (debug_){
+        using namespace std;
+        cout << "Both V decay leptonically, skipping." << endl;
+      }
       // require not both V are leptonic
       return;
     }
     else if (hVV_modes[0] == v_lep && hVV_modes[1] == v_had) {
+      if (debug_){
+        using namespace std;
+        cout << "Swapping V decay modes: hadronic goes first." << endl;
+      }
       // hadronic V goes first
       std::swap(hVV_daus.at(0), hVV_daus.at(2));
       std::swap(hVV_daus.at(1), hVV_daus.at(3));
@@ -640,15 +679,32 @@ void FatJetMatching::higgs_label(const pat::Jet* jet, const reco::GenParticle *p
     // go to dedicated HWW and HZZ label functions
     // result.resParticles is completed; result.label and result.particles to be assigned inside those functions
     if (hdecay == h_WW) {
+      if (debug_) {
+        using namespace std;
+        cout << "Calling higgs_WW_label function." << endl;
+      }
       higgs_WW_label(jet, hVV_daus, distR);
     }else if (hdecay == h_ZZ) {
+      if (debug_) {
+        using namespace std;
+        cout << "Calling higgs_ZZ_label function." << endl;
+      }
       higgs_ZZ_label(jet, hVV_daus, distR);
     }else if (hdecay == h_WHorZH) {
+      if (debug_) {
+        using namespace std;
+        cout << "Calling higgs_WHorZH_label function." << endl;
+      }
       higgs_WHorZH_label(jet, hVV_daus, distR);
     }
     return;
 
   }else if (hdecay == h_2p) {
+    if (debug_){
+      using namespace std;
+      cout << "Higgs decays to 2 particles." << endl;
+    }
+    // hadronic decay
     // direct h->qq
 
     if (hdaus.size() < 2) throw std::logic_error("[FatJetMatching::higgs_label] Higgs decay has less than 2 quarks!");
@@ -704,6 +760,10 @@ void FatJetMatching::higgs_label(const pat::Jet* jet, const reco::GenParticle *p
       return;
     }
   }else if (hdecay == h_tautau) {
+    if (debug_){
+      using namespace std;
+      cout << "Higgs decays to tautau." << endl;
+    }
     if (hdaus.size() == 2){
       // higgs -> tautau
       // use first version or last version of the tau in dr?
@@ -750,7 +810,17 @@ void FatJetMatching::higgs_label(const pat::Jet* jet, const reco::GenParticle *p
       return;
     }
   }else if (hdecay == h_qtau) { // customized categories
+    if (debug_){
+      using namespace std;
+      cout << "Higgs decays to qtau." << endl;
+    }
     if (hdaus.size() == 2){
+      if (debug_) {
+        using namespace std;
+        cout << "Higgs daughters: " << endl;
+        printGenParticleInfo(hdaus.at(0), -1);
+        printGenParticleInfo(hdaus.at(1), -1);
+      }
       // resonance -> qtau
       if (std::abs(hdaus.at(0)->pdgId()) == ParticleID::p_tauminus){
         std::swap(hdaus.at(0), hdaus.at(1));

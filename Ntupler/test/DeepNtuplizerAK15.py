@@ -19,7 +19,8 @@ options.outputFile = 'output.root'
 # options.inputFiles = '/store/group/cmst3/group/vhcc/sfTuples/20220523_HWW_JHUVariableWMass/2017/mc/BulkGravitonToHHTo4W_MX-600to6000_MH-15to250_JHUVariableWMass_part2/DNNTuples_PrivateMC/220523_095639/0002/miniv2_2420.root' ## HWW 2
 # options.inputFiles = '/store/cmst3/group/vhcc/sfTuples/BulkGravitonToHHTo4W_MX-600to6000_MH-15to250_JHUVariableWMass2DMesh/20UL17MiniAODv2/part2/miniv2_15683018-4322.root' ## HWW 2dmesh
 # options.inputFiles = '/store/cmst3/group/vhcc/sfTuples/BulkGravitonToHHTo4Z_MX-600to6000_MH-15to250_JHUVariableZMass/20UL17MiniAODv2/part3/miniv2_15820048-548.root' ## HZZ 1
-options.inputFiles = '/store/cmst3/group/vhcc/sfTuples/BulkGravitonToHHTo4Z_MX-600to6000_MH-15to250_JHUVariableZMass/20UL17MiniAODv2/part3/miniv2_15820048-549.root' ## HZZ 2
+# options.inputFiles = '/store/cmst3/group/vhcc/sfTuples/BulkGravitonToHHTo4Z_MX-600to6000_MH-15to250_JHUVariableZMass/20UL17MiniAODv2/part3/miniv2_15820048-549.root' ## HZZ 2
+options.inputFiles = '/store/mc/RunIISummer20UL17MiniAODv2/Z1JetsToNuNu_M-50_LHEFilterPtZ-50To150_MatchEWPDG20_TuneCP5_13TeV-amcatnloFXFX-pythia8/MINIAODSIM/106X_mc2017_realistic_v9-v2/100000/BF855B23-EC17-434D-9E17-647CC8AAA219.root' ## HZZ 2
 # options.inputFiles = '/store/cmst3/group/vhcc/sfTuples/BulkGravitonToHHTo4Z_MX-600to6000_MH-15to250_JHUVariableZMass2DMesh/20UL17MiniAODv2/part2/miniv2_15822201-2585.root' ## HZZ 2dmesh
 # options.inputFiles = '/store/mc/RunIISummer20UL17MiniAODv2/BulkGravToZZToZhadZhad_narrow_M-1000_TuneCP5_13TeV-madgraph-pythia/MINIAODSIM/106X_mc2017_realistic_v9-v2/110000/DABA0ABE-8F97-9747-9A7A-4E31435442E1.root' ## Zqq inference
 # options.inputFiles = '/store/mc/RunIISummer20UL17MiniAODv2/BulkGravToWWToWhadWhad_narrow_M-1000_TuneCP5_13TeV-madgraph-pythia/MINIAODSIM/106X_mc2017_realistic_v9-v2/260000/F1F668E3-CB4A-ED4E-9493-3485628D5059.root'  ## Wqq inference
@@ -34,6 +35,13 @@ options.register('inputDataset',
                  "Input dataset")
 options.register('isTrainSample', True, VarParsing.multiplicity.singleton,
                  VarParsing.varType.bool, "if the sample is used for training")
+# special output configs
+options.register('addMET', False, VarParsing.multiplicity.singleton, VarParsing.varType.bool, "add MET vars to output file")
+options.register('addLowLevel', True, VarParsing.multiplicity.singleton, VarParsing.varType.bool, "add low-level vars to output file")
+options.register('isMDTagger', True, VarParsing.multiplicity.singleton, VarParsing.varType.bool, "use MD tagger categorisation")
+options.register('keepAllEvents', False, VarParsing.multiplicity.singleton, VarParsing.varType.bool, "keep all events for QCD and ttbar when creating inference dataset (isTrainSample=False)")
+options.register('adhocFixMode', 0, VarParsing.multiplicity.singleton, VarParsing.varType.int, "ad-hoc fix mode")
+
 
 options.parseArguments()
 
@@ -108,11 +116,52 @@ bTagDiscriminators = [
     'pfBoostedDoubleSecondaryVertexAK8BJetTags'
 ]
 
+
+def getCustomTaggerDiscriminatorsAK15(name):
+    customTaggersAvailableDict = {
+        'InclParticleTransformerV2': {
+            # 'cff_path': 'RecoBTag.ONNXRuntime.pfParticleTransformerAK8_cff',
+            'cff_path': 'DeepNTuples.Ntupler.hwwTagger.pfParticleTransformerAK15_cff',
+            # 'disc_name': '_pfParticleTransformerAK15JetTagsAll',
+            'disc_name': '_pfParticleTransformerAK15JetTagsAllSelected',
+            'nano_branch_name': 'ParT',
+        },
+    }
+
+    cfg = customTaggersAvailableDict[name]
+    # print (cfg)
+    mod = __import__(cfg['cff_path'], globals(), locals(), [cfg['disc_name']])
+    # print (mod)
+    # print (mod.pfParticleTransformerAK15JetTags)
+    btagDiscriminators = getattr(mod, cfg['disc_name'])
+
+    # variables to store in NanoAOD FatJet table
+    # branchInfo = []
+    for prob in btagDiscriminators:
+        if 'probHW' in prob or 'probHZ' in prob:
+            continue
+        name = cfg['nano_branch_name'] + '_' + prob.split(':')[1]
+        # branchInfo.append([name, Var("bDiscriminator('%s')" % prob, float, doc=prob, precision=-1)])
+
+    return btagDiscriminators#, branchInfo
+
+
 btagDiscriminatorsCustom = []
 if doCustomTaggerInference:
     from DeepNTuples.Ntupler.jetTools import updateJetCollection # use custom updataJetCollection
-    from DeepNTuples.Ntupler.hwwTagger.pfMassDecorrelatedInclParticleTransformerV2_cff import _pfMassDecorrelatedInclParticleTransformerAK15V2JetTagsAllSelected
+    # from DeepNTuples.Ntupler.hwwTagger.pfMassDecorrelatedInclParticleTransformerV2_cff import _pfMassDecorrelatedInclParticleTransformerAK15V2JetTagsAllSelected
+    # from AK15 NanoAODs.....Huilin
+    from RecoBTag.ONNXRuntime.pfParticleNet_cff import _pfMassDecorrelatedParticleNetJetTagsProbs, _pfParticleNetMassRegressionOutputs
     btagDiscriminatorsCustom = [] # + _pfMassDecorrelatedInclParticleTransformerAK15V2JetTagsAllSelected
+    # btagDiscriminatorsCustom += _pfMassDecorrelatedParticleNetJetTagsProbs + _pfParticleNetMassRegressionOutputs
+    btagDiscriminatorsCustom += _pfParticleNetMassRegressionOutputs
+
+    from DeepNTuples.Ntupler.hwwTagger.pfParticleTransformerAK15_cff import _pfParticleTransformerAK15JetTagsAll, _pfParticleTransformerAK15JetTagsAllSelected
+    # Glopart
+    # disc, bchinfo = getCustomTaggerDiscriminatorsAK15("InclParticleTransformerV2")
+    disc = getCustomTaggerDiscriminatorsAK15("InclParticleTransformerV2")
+    btagDiscriminatorsCustom += disc
+
 
 
 JETCorrLevels = ['L2Relative', 'L3Absolute']
@@ -136,6 +185,21 @@ updateJetCollection(
 process.pfParticleNetTagInfosAK15WithPuppiDaughters.jet_radius = 1.5
 process.pfMassDecorrelatedParticleNetJetTagsAK15WithPuppiDaughters.preprocess_json = 'DeepNTuples/Ntupler/data/ParticleNet-MD/ak15/V02d/preprocess.json'
 process.pfMassDecorrelatedParticleNetJetTagsAK15WithPuppiDaughters.model_path = 'DeepNTuples/Ntupler/data/ParticleNet-MD/ak15/V02d/particle-net.onnx'
+
+if doCustomTaggerInference:
+    # open("debug_dump_AK15.py", "w").write(process.dumpPython())
+
+    # process.pfParticleNetTagInfosAK15ParticleNet.jet_radius = 1.5
+    # process.pfMassDecorrelatedParticleNetJetTagsAK15ParticleNet.preprocess_json = 'PhysicsTools/NanoTuples/data/ParticleNet-MD/ak15/V02d/preprocess.json'
+    # process.pfMassDecorrelatedParticleNetJetTagsAK15ParticleNet.model_path = 'PhysicsTools/NanoTuples/data/ParticleNet-MD/ak15/V02d/particle-net.onnx'
+    process.pfParticleNetMassRegressionJetTagsAK15WithPuppiDaughters.preprocess_json = 'PhysicsTools/NanoTuples/data/MassRegression/ak15/V01c/preprocess.json'
+    process.pfParticleNetMassRegressionJetTagsAK15WithPuppiDaughters.model_path = 'PhysicsTools/NanoTuples/data/MassRegression/ak15/V01c/particle_net_regression.onnx'
+
+
+    process.pfParticleTransformerAK15TagInfosAK15WithPuppiDaughters.jet_radius = 1.5
+    process.pfParticleTransformerAK15JetTagsAK15WithPuppiDaughters.preprocess_json = 'PhysicsTools/NanoTuples/data/InclParticleTransformer-MD/ak15/V02/preprocess_corr.json'
+    process.pfParticleTransformerAK15JetTagsAK15WithPuppiDaughters.model_path = 'PhysicsTools/NanoTuples/data/InclParticleTransformer-MD/ak15/V02/model.onnx'
+
 
 srcJets = cms.InputTag('selectedUpdatedPatJetsAK15WithPuppiDaughters')
 # ---------------------------------------------------------
@@ -216,7 +280,7 @@ process.deepntuplizer.jets = srcJets
 process.deepntuplizer.useReclusteredJets = useReclusteredJets
 process.deepntuplizer.bDiscriminators = bTagDiscriminators + pfMassDecorrelatedParticleNetJetTagsAll + btagDiscriminatorsCustom
 process.deepntuplizer.jetR = jetR
-process.deepntuplizer.jetPtMin = 150
+process.deepntuplizer.jetPtMin = 130
 
 process.deepntuplizer.genJetsWithNuMatch = 'ak15GenJetsWithNuMatch'
 process.deepntuplizer.genJetsWithNuSoftDropMatch = 'ak15GenJetsWithNuSoftDropMatch'
@@ -234,7 +298,22 @@ process.deepntuplizer.isHerwig = 'herwig' in _inputfile.lower()
 process.deepntuplizer.isMadGraph = 'madgraph' in _inputfile.lower()
 
 process.deepntuplizer.isTrainSample = options.isTrainSample
+# #==============================================================================================================================#
+# process.p = cms.Path(process.deepntuplizer)
+# process.p.associate(patTask)
+# process.p.associate(process.genJetTask)
+
+
+# special output configs
+process.deepntuplizer.addMET = options.addMET
+process.deepntuplizer.addLowLevel = options.addLowLevel
+process.deepntuplizer.isMDTagger = options.isMDTagger
+process.deepntuplizer.keepAllEvents = options.keepAllEvents
+process.deepntuplizer.adhocFixMode = options.adhocFixMode
 #==============================================================================================================================#
 process.p = cms.Path(process.deepntuplizer)
 process.p.associate(patTask)
 process.p.associate(process.genJetTask)
+
+# dump the config
+# open("debug_dump_AK15.py", "w").write(process.dumpPython())
