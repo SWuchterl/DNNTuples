@@ -9,6 +9,7 @@
 #define NTUPLER_INTERFACE_SCOUTFATJETCOMPLETEFILLER_H_
 
 #include "DataFormats/Common/interface/ValueMap.h"
+#include "DataFormats/JetMatching/interface/JetFlavourInfoMatching.h"
 #include "DeepNTuples/NtupleCommons/interface/NtupleBase.h"
 #include "DeepNTuples/FatJetHelpers/interface/FatJetMatching.h"
  
@@ -42,7 +43,7 @@ private:
   bool isHVV2DVarMassSample_ = false;
   bool isTrainSample_ = false;
   bool isMDTagger_ = true;
-  bool isAK15_ = true;
+  bool isAK15_ = false;
 
   bool debug_ = false;
 
@@ -119,6 +120,10 @@ private:
   // gen particles (for gen matching)
   edm::EDGetTokenT<reco::GenParticleCollection> genParticlesToken_;
   edm::Handle<reco::GenParticleCollection> genParticlesHandle;
+
+  // ghost-associated b/c hadrons of the scouting jets (for the QCD labels)
+  edm::EDGetTokenT<reco::JetFlavourInfoMatchingCollection> jetFlavourInfosToken_;
+  edm::Handle<reco::JetFlavourInfoMatchingCollection> jetFlavourInfosHandle_;
 
 
   // the following labels should syncronized with the ones in FatJetInfoFiller

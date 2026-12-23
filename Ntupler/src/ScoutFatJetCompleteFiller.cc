@@ -15,6 +15,7 @@ namespace deepntuples {
 
 void ScoutFatJetCompleteFiller::readConfig(const edm::ParameterSet& iConfig, edm::ConsumesCollector&& cc) {
   genParticlesToken_ = cc.consumes<reco::GenParticleCollection>(iConfig.getParameter<edm::InputTag>("genParticles"));
+  jetFlavourInfosToken_ = cc.consumes<reco::JetFlavourInfoMatchingCollection>(iConfig.getParameter<edm::InputTag>("scoutingJetFlavourInfos"));
   isHVV2DVarMassSample_ = iConfig.getUntrackedParameter<bool>("isHVV2DVarMassSample", false);
   isMDTagger_ = iConfig.getUntrackedParameter<bool>("isMDTagger", true);
 
@@ -35,6 +36,7 @@ void ScoutFatJetCompleteFiller::readConfig(const edm::ParameterSet& iConfig, edm
 
 void ScoutFatJetCompleteFiller::readEvent(const edm::Event& iEvent, const edm::EventSetup& iSetup) {
   iEvent.getByToken(genParticlesToken_, genParticlesHandle);
+  iEvent.getByToken(jetFlavourInfosToken_, jetFlavourInfosHandle_);
   if (!isAK15_){
     for (auto& name: value_map_float_names_) {
       iEvent.getByToken(value_map_float_tokens_[name], value_map_float_handles_[name]);
@@ -206,7 +208,8 @@ bool ScoutFatJetCompleteFiller::fill(const pat::Jet& jet, size_t jetidx, const J
   if (scoutjetRef.isNonnull()) {
 
     // ----------------------------------------------------------------
-    const pat::Jet ajet(scoutjetRef);
+    pat::Jet ajet(scoutjetRef);
+    ajet.setJetFlavourInfo((*jetFlavourInfosHandle_)[scoutjetRef]);
     if (debug_) {
       std::cout << "matched: " << "jet pt = " << jet.pt()
       << "; scouting jet pt = " << ajet.pt() << std::endl;
@@ -272,19 +275,19 @@ bool ScoutFatJetCompleteFiller::fill(const pat::Jet& jet, size_t jetidx, const J
     data.fill<float>("scoutfj_gen_phi", resparts_size > 0 ? resparts[0]->phi() : -999);
     data.fill<float>("scoutfj_gen_mass", resparts_size > 0 ? resparts[0]->mass() : 0);
     data.fill<float>("scoutfj_gen_pid", resparts_size > 0 ? resparts[0]->pdgId() : 0);
-    data.fill<float>("scoutfj_gen_deltaR", resparts_size > 0 ? reco::deltaR(jet, resparts[0]->p4()) : 999);
+    data.fill<float>("scoutfj_gen_deltaR", resparts_size > 0 ? reco::deltaR(ajet, resparts[0]->p4()) : 999);
     data.fill<float>("scoutfj_gendau1_pt", resparts_size > 1 ? resparts[1]->pt() : -999);
     data.fill<float>("scoutfj_gendau1_eta", resparts_size > 1 ? resparts[1]->eta() : -999);
     data.fill<float>("scoutfj_gendau1_phi", resparts_size > 1 ? resparts[1]->phi() : -999);
     data.fill<float>("scoutfj_gendau1_mass", resparts_size > 1 ? resparts[1]->mass() : 0);
     data.fill<float>("scoutfj_gendau1_pid", resparts_size > 1 ? resparts[1]->pdgId() : 0);
-    data.fill<float>("scoutfj_gendau1_deltaR", resparts_size > 1 ? reco::deltaR(jet, resparts[1]->p4()) : 999);
+    data.fill<float>("scoutfj_gendau1_deltaR", resparts_size > 1 ? reco::deltaR(ajet, resparts[1]->p4()) : 999);
     data.fill<float>("scoutfj_gendau2_pt", resparts_size > 2 ? resparts[2]->pt() : -999);
     data.fill<float>("scoutfj_gendau2_eta", resparts_size > 2 ? resparts[2]->eta() : -999);
     data.fill<float>("scoutfj_gendau2_phi", resparts_size > 2 ? resparts[2]->phi() : -999);
     data.fill<float>("scoutfj_gendau2_mass", resparts_size > 2 ? resparts[2]->mass() : 0);
     data.fill<float>("scoutfj_gendau2_pid", resparts_size > 2 ? resparts[2]->pdgId() : 0);
-    data.fill<float>("scoutfj_gendau2_deltaR", resparts_size > 2 ? reco::deltaR(jet, resparts[2]->p4()) : 999);
+    data.fill<float>("scoutfj_gendau2_deltaR", resparts_size > 2 ? reco::deltaR(ajet, resparts[2]->p4()) : 999);
 
     // sum of all hard particles inside a jet
     ROOT::Math::LorentzVector<ROOT::Math::PxPyPzE4D<double> > sumP4(0,0,0,0);
@@ -387,7 +390,7 @@ bool ScoutFatJetCompleteFiller::fill(const pat::Jet& jet, size_t jetidx, const J
     // fill daughters
     math::XYZVector jet_dir = ajet.momentum().Unit();
     TVector3 jet_direction(ajet.momentum().Unit().x(), ajet.momentum().Unit().y(), ajet.momentum().Unit().z());
-    const float etasign = jet.eta() > 0 ? 1 : -1;
+    const float etasign = ajet.eta() > 0 ? 1 : -1;
   
     for (const auto &cand : daughters) {
       const auto *reco_cand = dynamic_cast<const reco::PFCandidate *>(&(*cand));

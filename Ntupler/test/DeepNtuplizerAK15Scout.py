@@ -340,6 +340,19 @@ process.deepntuplizer.genJetsNoNuSoftDropMatch = 'ak15GenJetsNoNuSoftDropMatch'
 # add scouting jet match
 process.deepntuplizer.scoutingJetMatch = 'scoutingFatPFJet15Match'
 
+# ghost association of b/c hadrons to the scouting jets, same settings as for the offline jets
+from PhysicsTools.PatAlgos.mcMatchLayer0.jetFlavourId_cff import patJetPartons, patJetFlavourAssociation
+process.scoutingJetPartons = patJetPartons.clone(particles = 'prunedGenParticles')
+process.scoutingJetFlavourInfos = patJetFlavourAssociation.clone(
+    jets = 'scoutingFatPFJet15Recluster',
+    bHadrons = 'scoutingJetPartons:bHadrons',
+    cHadrons = 'scoutingJetPartons:cHadrons',
+    partons = 'scoutingJetPartons:physicsPartons',
+    leptons = 'scoutingJetPartons:leptons',
+    rParam = jetR,
+)
+process.genJetTask.add(process.scoutingJetPartons, process.scoutingJetFlavourInfos)
+
 # determine sample type with inputFiles name
 _inputfile = options.inputFiles[0]
 process.deepntuplizer.isQCDSample = '/QCD_' in _inputfile
