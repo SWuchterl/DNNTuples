@@ -12,6 +12,7 @@
 #include "DataFormats/JetMatching/interface/JetFlavourInfoMatching.h"
 #include "DeepNTuples/NtupleCommons/interface/NtupleBase.h"
 #include "DeepNTuples/FatJetHelpers/interface/FatJetMatching.h"
+#include "DeepNTuples/Ntupler/interface/ScoutCandTruth.h"
  
 namespace deepntuples {
  
@@ -115,6 +116,7 @@ private:
   std::vector<std::string> value_map_int_names_ = {
     "scoutingPFCandidate:lostInnerHits",
     "scoutingPFCandidate:quality",
+    "scoutingPFCandidate:vertexIndex",
   };
 
   // gen particles (for gen matching)
@@ -124,6 +126,11 @@ private:
   // ghost-associated b/c hadrons of the scouting jets (for the QCD labels)
   edm::EDGetTokenT<reco::JetFlavourInfoMatchingCollection> jetFlavourInfosToken_;
   edm::Handle<reco::JetFlavourInfoMatchingCollection> jetFlavourInfosHandle_;
+
+  // truth of the scouting PF candidates (index = key in the scouting PF collection)
+  edm::EDGetTokenT<reco::PFCandidateCollection> scoutCandsToken_;
+  edm::EDGetTokenT<pat::PackedGenParticleCollection> packedGenToken_;
+  std::vector<CandTruth> candTruth_;
 
 
   // the following labels should syncronized with the ones in FatJetInfoFiller

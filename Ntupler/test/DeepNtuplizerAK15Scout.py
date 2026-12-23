@@ -25,6 +25,10 @@ options.register('isMDTagger', True, VarParsing.multiplicity.singleton, VarParsi
 options.register('keepAllEvents', False, VarParsing.multiplicity.singleton, VarParsing.varType.bool, "keep all events for QCD and ttbar when creating inference dataset (isTrainSample=False)")
 options.register('adhocFixMode', 0, VarParsing.multiplicity.singleton, VarParsing.varType.int, "ad-hoc fix mode")
 
+options.register('slim', False, VarParsing.multiplicity.singleton, VarParsing.varType.bool, "drop unused candidate branches and use ZSTD compression")
+options.register('dropOfflineCands', False, VarParsing.multiplicity.singleton, VarParsing.varType.bool, "drop the offline PF candidate and SV branches")
+options.register('addAK8', False, VarParsing.multiplicity.singleton, VarParsing.varType.bool, "also write the AK8 jets, to deepntuplizerAK8/tree")
+
 options.parseArguments()
 
 # test command: cmsRun DeepNtuplizerAK15Scout.py maxEvents=100 isTrainSample=1
@@ -267,10 +271,10 @@ process.ak15GenJetsWithNuSoftDrop = process.ak15GenJetsWithNu.clone(
 process.packedGenParticlesForJetsNoNu = genParticlesForJetsNoNu.clone(
     src='packedGenParticles'
 )
-process.ak15GenJetsNoNu = process.ak15GenJetsWithNu.clone(
+process.ak15GenJetsNoNuRerun = process.ak15GenJetsWithNu.clone(
     src='packedGenParticlesForJetsNoNu' # using packedGenParticles with no neutrinos as input
 )
-process.ak15GenJetsNoNuSoftDrop = process.ak15GenJetsWithNuSoftDrop.clone(
+process.ak15GenJetsNoNuRerunSoftDrop = process.ak15GenJetsWithNuSoftDrop.clone(
     src='packedGenParticlesForJetsNoNu'
 )
 process.ak15GenJetsWithNuMatch = cms.EDProducer("GenJetMatcher",  # cut on deltaR; pick best by deltaR
@@ -302,8 +306,8 @@ process.ak15GenJetsWithNuSoftDropMatch = cms.EDProducer("GenJetMatcher",  # cut 
                                                        # False = just match input in order; True = pick lowest deltaR pair first
                                                        resolveByMatchQuality=cms.bool(False),
                                                        )
-process.ak15GenJetsNoNuMatch = process.ak15GenJetsWithNuMatch.clone(matched=cms.InputTag("ak15GenJetsNoNu"))
-process.ak15GenJetsNoNuSoftDropMatch = process.ak15GenJetsWithNuSoftDropMatch.clone(matched=cms.InputTag("ak15GenJetsNoNuSoftDrop","SubJets"))
+process.ak15GenJetsNoNuMatch = process.ak15GenJetsWithNuMatch.clone(matched=cms.InputTag("ak15GenJetsNoNuRerun"))
+process.ak15GenJetsNoNuSoftDropMatch = process.ak15GenJetsWithNuSoftDropMatch.clone(matched=cms.InputTag("ak15GenJetsNoNuRerunSoftDrop"))
 
 process.genJetTask = cms.Task(
     process.ak15GenJetsWithNu,
@@ -311,9 +315,9 @@ process.genJetTask = cms.Task(
     process.ak15GenJetsWithNuSoftDrop,
     process.ak15GenJetsWithNuSoftDropMatch,
     process.packedGenParticlesForJetsNoNu,
-    process.ak15GenJetsNoNu,
+    process.ak15GenJetsNoNuRerun,
     process.ak15GenJetsNoNuMatch,
-    process.ak15GenJetsNoNuSoftDrop,
+    process.ak15GenJetsNoNuRerunSoftDrop,
     process.ak15GenJetsNoNuSoftDropMatch,
 )
 
@@ -389,5 +393,47 @@ process.p.associate(process.scoutingFatPFJet15ReclusterTask)
 if process.scoutingFatPFJetReclusterTask:
     process.scoutingNanoTaskCommon.remove(process.scoutingFatPFJetReclusterTask)
     del process.scoutingFatPFJetReclusterTask
+
+if options.addAK8:
+    process.scoutingFatPFJetReclusterTaskAK8 = cms.Task()
+    for _name in ['scoutingFatPFJetRecluster', 'scoutingFatPFJetReclusterParticleNetJetTagInfos', 'scoutingFatPFJetReclusterParticleNetJetTags',
+                  'scoutingFatPFJetReclusterSoftDrop', 'scoutingFatPFJetReclusterSoftDropMass', 'scoutingFatPFJetReclusterParticleNetMassRegressionJetTags',
+                  'scoutingFatPFJetReclusterEcfNbeta1', 'scoutingFatPFJetReclusterNjettiness']:
+        setattr(process, _name, globals()[_name].clone())
+        process.scoutingFatPFJetReclusterTaskAK8.add(getattr(process, _name))
+    process.scoutingFatPFJetMatch = process.scoutingFatPFJet15Match.clone(source='slimmedJetsAK8', matched='scoutingFatPFJetRecluster')
+    process.scoutingJetFlavourInfosAK8 = process.scoutingJetFlavourInfos.clone(jets='scoutingFatPFJetRecluster', rParam=0.8)
+    process.ak8GenJetsWithNu = process.ak15GenJetsWithNu.clone(rParam=0.8)
+    process.ak8GenJetsNoNu = process.ak15GenJetsNoNuRerun.clone(rParam=0.8)
+    process.ak8GenJetsWithNuSoftDrop = process.ak15GenJetsWithNuSoftDrop.clone(rParam=0.8, R0=0.8)
+    process.ak8GenJetsNoNuSoftDrop = process.ak15GenJetsNoNuRerunSoftDrop.clone(rParam=0.8, R0=0.8)
+    process.scoutingFatPFJetReclusterTaskAK8.add(process.scoutingFatPFJetMatch, process.scoutingJetFlavourInfosAK8, process.ak8GenJetsWithNu,
+                                                 process.ak8GenJetsNoNu, process.ak8GenJetsWithNuSoftDrop, process.ak8GenJetsNoNuSoftDrop)
+    for _name in ['WithNu', 'NoNu', 'WithNuSoftDrop', 'NoNuSoftDrop']:
+        setattr(process, 'ak8GenJets' + _name + 'Match', process.ak15GenJetsWithNuMatch.clone(src='slimmedJetsAK8', matched='ak8GenJets' + _name, maxDeltaR=0.8))
+        process.scoutingFatPFJetReclusterTaskAK8.add(getattr(process, 'ak8GenJets' + _name + 'Match'))
+    process.deepntuplizerAK8 = process.deepntuplizer.clone(
+        jets='slimmedJetsAK8',
+        jetR=0.8,
+        jetPtMin=150.,
+        scoutingJetMatch='scoutingFatPFJetMatch',
+        scoutingJetFlavourInfos='scoutingJetFlavourInfosAK8',
+        genJetsWithNuMatch='ak8GenJetsWithNuMatch',
+        genJetsNoNuMatch='ak8GenJetsNoNuMatch',
+        genJetsWithNuSoftDropMatch='ak8GenJetsWithNuSoftDropMatch',
+        genJetsNoNuSoftDropMatch='ak8GenJetsNoNuSoftDropMatch',
+    )
+    process.p += process.deepntuplizerAK8
+    process.p.associate(process.scoutingFatPFJetReclusterTaskAK8)
+
+_drop = []
+if options.slim:
+    _drop += ['scoutpfcand_(deltaR|erel|erel_log|ptrel|ptrel_log|pt)', 'cpfcandlt_(btagPtRel|dr_uncorrsj1|dr_uncorrsj2|drminsvin|hcalFracCalib)',
+              'npfcand_(dr_uncorrsj1|dr_uncorrsj2|drminsvin|hcalFracCalib)']
+if options.dropOfflineCands:
+    _drop += ['(cpfcandlt|npfcand|sv)_.*']
+for _ntuplizer in [process.deepntuplizer] + ([process.deepntuplizerAK8] if options.addAK8 else []):
+    _ntuplizer.dropBranches = '|'.join(_drop)
+    _ntuplizer.zstd = options.slim
 
 open("debug_dump_AK15.py", "w").write(process.dumpPython())

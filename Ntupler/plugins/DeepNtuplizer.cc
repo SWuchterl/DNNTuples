@@ -52,6 +52,8 @@ private:
   edm::EDGetTokenT<edm::AssociationMap<edm::OneToOne<reco::JetView, reco::JetView>>> scoutJetMatchToken_;
 
   bool addLowLevel_;
+  std::string dropBranches_;
+  bool zstd_;
   bool useScoutJet_ = false;
 
   edm::Service<TFileService> fs;
@@ -72,7 +74,9 @@ DeepNtuplizer::DeepNtuplizer(const edm::ParameterSet& iConfig):
     genJetWithNuSoftDropMatchToken_(consumes<edm::Association<reco::GenJetCollection>>(iConfig.getParameter<edm::InputTag>("genJetsWithNuSoftDropMatch"))),
     genJetNoNuMatchToken_(consumes<edm::Association<reco::GenJetCollection>>(iConfig.getParameter<edm::InputTag>("genJetsNoNuMatch"))),
     genJetNoNuSoftDropMatchToken_(consumes<edm::Association<reco::GenJetCollection>>(iConfig.getParameter<edm::InputTag>("genJetsNoNuSoftDropMatch"))),
-    addLowLevel_(iConfig.getUntrackedParameter<bool>("addLowLevel", true))
+    addLowLevel_(iConfig.getUntrackedParameter<bool>("addLowLevel", true)),
+    dropBranches_(iConfig.getUntrackedParameter<std::string>("dropBranches", "")),
+    zstd_(iConfig.getUntrackedParameter<bool>("zstd", false))
 {
   const auto &scoutJetMatchTag = iConfig.getParameter<edm::InputTag>("scoutingJetMatch");
   if (!scoutJetMatchTag.label().empty()) {
@@ -179,9 +183,10 @@ void DeepNtuplizer::beginJob() {
     throw edm::Exception( edm::errors::Configuration,
         "TFile Service is not registered in cfg file" );
   }
-  fs->file().SetCompressionAlgorithm(ROOT::kLZ4);
-  fs->file().SetCompressionLevel(4);
+  fs->file().SetCompressionAlgorithm(zstd_ ? ROOT::kZSTD : ROOT::kLZ4);
+  fs->file().SetCompressionLevel(zstd_ ? 5 : 4);
   treeWriter = new TreeWriter(fs->make<TTree>("tree" ,"tree"));
+  treeWriter->setDropBranches(dropBranches_);
 
   for(auto *m : modules_)
     m->initBranches(treeWriter);

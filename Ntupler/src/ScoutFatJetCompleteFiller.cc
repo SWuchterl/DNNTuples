@@ -16,6 +16,8 @@ namespace deepntuples {
 void ScoutFatJetCompleteFiller::readConfig(const edm::ParameterSet& iConfig, edm::ConsumesCollector&& cc) {
   genParticlesToken_ = cc.consumes<reco::GenParticleCollection>(iConfig.getParameter<edm::InputTag>("genParticles"));
   jetFlavourInfosToken_ = cc.consumes<reco::JetFlavourInfoMatchingCollection>(iConfig.getParameter<edm::InputTag>("scoutingJetFlavourInfos"));
+  scoutCandsToken_ = cc.consumes<reco::PFCandidateCollection>(iConfig.getParameter<edm::InputTag>("scoutingPFCandidates"));
+  packedGenToken_ = cc.consumes<pat::PackedGenParticleCollection>(iConfig.getParameter<edm::InputTag>("packedGenParticles"));
   isHVV2DVarMassSample_ = iConfig.getUntrackedParameter<bool>("isHVV2DVarMassSample", false);
   isMDTagger_ = iConfig.getUntrackedParameter<bool>("isMDTagger", true);
 
@@ -37,6 +39,7 @@ void ScoutFatJetCompleteFiller::readConfig(const edm::ParameterSet& iConfig, edm
 void ScoutFatJetCompleteFiller::readEvent(const edm::Event& iEvent, const edm::EventSetup& iSetup) {
   iEvent.getByToken(genParticlesToken_, genParticlesHandle);
   iEvent.getByToken(jetFlavourInfosToken_, jetFlavourInfosHandle_);
+  candTruth_ = matchCandTruth(iEvent.get(scoutCandsToken_), iEvent.get(packedGenToken_));
   if (!isAK15_){
     for (auto& name: value_map_float_names_) {
       iEvent.getByToken(value_map_float_tokens_[name], value_map_float_handles_[name]);
@@ -194,6 +197,12 @@ void ScoutFatJetCompleteFiller::book() {
   data.addMulti<float>("scoutpfcand_btagEtaRel");
   data.addMulti<float>("scoutpfcand_btagPtRatio");
   data.addMulti<float>("scoutpfcand_btagPParRatio");
+
+  data.addMulti<float>("scoutpfcand_vertexIndex");
+  // truth, for auxiliary training tasks
+  data.addMulti<float>("scoutpfcand_truth_hsfrac");
+  data.addMulti<float>("scoutpfcand_truth_origin");
+  data.addMulti<float>("scoutpfcand_truth_vertex");
 
 }
 
@@ -418,6 +427,12 @@ bool ScoutFatJetCompleteFiller::fill(const pat::Jet& jet, size_t jetidx, const J
       data.fillMulti<float>("scoutpfcand_erel", candP4.energy() / ajet.energy());
       data.fillMulti<float>("scoutpfcand_pt_log", std::log(candP4.pt()));
       data.fillMulti<float>("scoutpfcand_e_log", std::log(candP4.energy()));          // Added
+
+      const auto& truth = candTruth_.at(cand.key());
+      data.fillMulti<float>("scoutpfcand_truth_hsfrac", truth.hsFrac);
+      data.fillMulti<float>("scoutpfcand_truth_origin", truth.origin);
+      data.fillMulti<float>("scoutpfcand_truth_vertex", truth.vertex);
+      data.fillMulti<float>("scoutpfcand_vertexIndex", (*value_map_int_handles_["scoutingPFCandidate:vertexIndex"])[cand]);
 
       if ((*value_map_float_handles_["scoutingPFCandidate:normchi2"])[cand] > 900) {
         data.fillMulti<float>("scoutpfcand_normchi2", 0);
