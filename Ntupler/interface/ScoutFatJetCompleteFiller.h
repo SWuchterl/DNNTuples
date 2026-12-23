@@ -12,7 +12,7 @@
 #include "DataFormats/JetMatching/interface/JetFlavourInfoMatching.h"
 #include "DeepNTuples/NtupleCommons/interface/NtupleBase.h"
 #include "DeepNTuples/FatJetHelpers/interface/FatJetMatching.h"
-#include "DeepNTuples/Ntupler/interface/ScoutCandTruth.h"
+#include "DeepNTuples/Ntupler/interface/CandTruth.h"
  
 namespace deepntuples {
  

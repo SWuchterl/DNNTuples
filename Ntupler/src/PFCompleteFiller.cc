@@ -17,12 +17,29 @@ void PFCompleteFiller::readConfig(const edm::ParameterSet& iConfig, edm::Consume
   vtxToken_ = cc.consumes<reco::VertexCollection>(iConfig.getParameter<edm::InputTag>("vertices"));
   svToken_ = cc.consumes<reco::VertexCompositePtrCandidateCollection>(iConfig.getParameter<edm::InputTag>("SVs"));
   ltToken_ = cc.consumes<edm::View<reco::Candidate>>(iConfig.getParameter<edm::InputTag>("losttracks"));
+  pfcandToken_ = cc.consumes<edm::View<reco::Candidate>>(iConfig.getParameter<edm::InputTag>("pfcands"));
+  packedGenToken_ = cc.consumes<pat::PackedGenParticleCollection>(iConfig.getParameter<edm::InputTag>("packedGenParticles"));
 }
 
 void PFCompleteFiller::readEvent(const edm::Event& iEvent, const edm::EventSetup& iSetup) {
   iEvent.getByToken(vtxToken_, vertices);
   iEvent.getByToken(svToken_, SVs);
   iEvent.getByToken(ltToken_, LTs);
+
+  edm::Handle<edm::View<reco::Candidate>> pfcands;
+  iEvent.getByToken(pfcandToken_, pfcands);
+  std::vector<reco::CandidatePtr> ptrs;
+  std::vector<const reco::Candidate*> cands;
+  for (const auto& view : {pfcands, LTs}) {
+    for (size_t i = 0; i < view->size(); ++i) {
+      ptrs.push_back(view->ptrAt(i));
+      cands.push_back(&view->at(i));
+    }
+  }
+  const auto truth = matchCandTruth(cands, iEvent.get(packedGenToken_));
+  candTruth_.clear();
+  for (size_t i = 0; i < ptrs.size(); ++i)
+    candTruth_[ptrs[i]] = truth[i];
   builder_ = iSetup.getHandle(transientTrackBuilderToken_);
 }
 
@@ -62,6 +79,9 @@ void PFCompleteFiller::book() {
   data.addMulti<float>("cpfcandlt_isEl");
   data.addMulti<float>("cpfcandlt_isChargedHad");
   data.addMulti<float>("cpfcandlt_isLostTrack");
+  data.addMulti<float>("cpfcandlt_truth_hsfrac");
+  data.addMulti<float>("cpfcandlt_truth_origin");
+  data.addMulti<float>("cpfcandlt_truth_vertex");
 
   // for neutral
   data.addMulti<float>("cpfcandlt_hcalFrac");
@@ -191,6 +211,9 @@ void PFCompleteFiller::book() {
   data.addMulti<float>("npfcand_dr_uncorrsj2");
 
   data.addMulti<float>("npfcand_isGamma");
+  data.addMulti<float>("npfcand_truth_hsfrac");
+  data.addMulti<float>("npfcand_truth_origin");
+  data.addMulti<float>("npfcand_truth_vertex");
   data.addMulti<float>("npfcand_isNeutralHad");
 
   // for neutral
@@ -274,6 +297,10 @@ bool PFCompleteFiller::fill(const pat::Jet& jet, size_t jetidx, const JetHelper&
     data.fillMulti<float>("cpfcandlt_isMu", std::abs(packed_cand->pdgId())==13);
     data.fillMulti<float>("cpfcandlt_isChargedHad", std::abs(packed_cand->pdgId())==211);
     data.fillMulti<float>("cpfcandlt_isLostTrack", isLostTrackMap[cand]);
+    const auto& truth = candTruth_.at(cand);
+    data.fillMulti<float>("cpfcandlt_truth_hsfrac", truth.hsFrac);
+    data.fillMulti<float>("cpfcandlt_truth_origin", truth.origin);
+    data.fillMulti<float>("cpfcandlt_truth_vertex", truth.vertex);
 
     // for neutral
     float hcal_fraction = 0.;
@@ -613,6 +640,10 @@ bool PFCompleteFiller::fill(const pat::Jet& jet, size_t jetidx, const JetHelper&
     }
 
     data.fillMulti<float>("npfcand_isGamma", std::abs(packed_cand->pdgId())==22);
+    const auto& truth = candTruth_.at(cand);
+    data.fillMulti<float>("npfcand_truth_hsfrac", truth.hsFrac);
+    data.fillMulti<float>("npfcand_truth_origin", truth.origin);
+    data.fillMulti<float>("npfcand_truth_vertex", truth.vertex);
     data.fillMulti<float>("npfcand_isNeutralHad", std::abs(packed_cand->pdgId())==130);
 
     // for neutral

@@ -1,4 +1,4 @@
-#include "DeepNTuples/Ntupler/interface/ScoutCandTruth.h"
+#include "DeepNTuples/Ntupler/interface/CandTruth.h"
 
 #include <algorithm>
 #include <cmath>
@@ -51,7 +51,7 @@ namespace {
   }
 }  // namespace
 
-std::vector<CandTruth> matchCandTruth(const reco::PFCandidateCollection& cands, const pat::PackedGenParticleCollection& gens) {
+std::vector<CandTruth> matchCandTruth(const std::vector<const reco::Candidate*>& cands, const pat::PackedGenParticleCollection& gens) {
   std::vector<CandTruth> truth(cands.size());
   std::vector<bool> used(gens.size(), false);
   auto skip = [&](const pat::PackedGenParticle& g) {
@@ -62,13 +62,13 @@ std::vector<CandTruth> matchCandTruth(const reco::PFCandidateCollection& cands, 
   // charged: one-to-one, nearest pairs first
   std::vector<std::tuple<float, size_t, size_t>> pairs;
   for (size_t i = 0; i < cands.size(); ++i) {
-    if (cands[i].charge() == 0)
+    if (cands[i]->charge() == 0)
       continue;
     for (size_t j = 0; j < gens.size(); ++j) {
-      if (gens[j].charge() != cands[i].charge() || skip(gens[j]))
+      if (gens[j].charge() != cands[i]->charge() || skip(gens[j]))
         continue;
-      const float dr = reco::deltaR(cands[i], gens[j]);
-      if (dr < kChargedDR && std::abs(cands[i].pt() / gens[j].pt() - 1) < kChargedPtTol)
+      const float dr = reco::deltaR(*cands[i], gens[j]);
+      if (dr < kChargedDR && std::abs(cands[i]->pt() / gens[j].pt() - 1) < kChargedPtTol)
         pairs.emplace_back(dr, i, j);
     }
   }
@@ -94,16 +94,16 @@ std::vector<CandTruth> matchCandTruth(const reco::PFCandidateCollection& cands, 
     const bool genIsEM = gens[j].pdgId() == 22 || std::abs(gens[j].pdgId()) == 11;
     std::vector<std::pair<float, size_t>> near;
     for (size_t i = 0; i < cands.size(); ++i) {
-      if (cands[i].charge() != 0 || std::abs(cands[i].eta() - gens[j].eta()) > kNeutralDR)
+      if (cands[i]->charge() != 0 || std::abs(cands[i]->eta() - gens[j].eta()) > kNeutralDR)
         continue;
-      const float dist = reco::deltaR(cands[i], gens[j]) * ((cands[i].pdgId() == 22) == genIsEM ? 1 : 2);
+      const float dist = reco::deltaR(*cands[i], gens[j]) * ((cands[i]->pdgId() == 22) == genIsEM ? 1 : 2);
       if (dist < (genIsEM ? kPhotonDR : kNeutralDR))
         near.emplace_back(dist, i);
     }
     std::sort(near.begin(), near.end());
     float left = gens[j].pt();
     for (const auto& [dist, i] : near) {
-      const float add = std::min<float>(left, cands[i].pt() - sumPt[i]);
+      const float add = std::min<float>(left, cands[i]->pt() - sumPt[i]);
       if (add <= 0)
         continue;
       sumPt[i] += add;
@@ -117,7 +117,7 @@ std::vector<CandTruth> matchCandTruth(const reco::PFCandidateCollection& cands, 
   for (size_t i = 0; i < cands.size(); ++i) {
     if (leading[i] < 0)
       continue;
-    truth[i].hsFrac = std::min(1.f, float(sumPt[i] / cands[i].pt()));
+    truth[i].hsFrac = std::min(1.f, float(sumPt[i] / cands[i]->pt()));
     setOrigin(gens[leading[i]], truth[i]);
   }
   return truth;

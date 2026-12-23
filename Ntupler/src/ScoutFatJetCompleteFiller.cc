@@ -39,7 +39,10 @@ void ScoutFatJetCompleteFiller::readConfig(const edm::ParameterSet& iConfig, edm
 void ScoutFatJetCompleteFiller::readEvent(const edm::Event& iEvent, const edm::EventSetup& iSetup) {
   iEvent.getByToken(genParticlesToken_, genParticlesHandle);
   iEvent.getByToken(jetFlavourInfosToken_, jetFlavourInfosHandle_);
-  candTruth_ = matchCandTruth(iEvent.get(scoutCandsToken_), iEvent.get(packedGenToken_));
+  std::vector<const reco::Candidate*> scoutCands;
+  for (const auto& cand : iEvent.get(scoutCandsToken_))
+    scoutCands.push_back(&cand);
+  candTruth_ = matchCandTruth(scoutCands, iEvent.get(packedGenToken_));
   if (!isAK15_){
     for (auto& name: value_map_float_names_) {
       iEvent.getByToken(value_map_float_tokens_[name], value_map_float_handles_[name]);
